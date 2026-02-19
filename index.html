@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>IH Reference — Shift Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #06060a;
+    --dark: #0e0e16;
+    --panel: #13131e;
+    --border: #1e1e2e;
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.10);
+    --red: #ef4444;
+    --red-dim: rgba(239,68,68,0.08);
+    --green: #22c55e;
+    --green-dim: rgba(34,197,94,0.09);
+    --muted: #4a4a6a;
+    --text: #c8c8e0;
+    --bright: #eeeef8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+  body { background: var(--black); color: var(--text); font-family: 'IBM Plex Sans', sans-serif; min-height: 100vh; }
+
+  /* TABS */
+  .tab-bar { display: flex; background: var(--dark); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+  .tab { flex: 1; padding: 14px 8px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; }
+  .tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+
+  /* PAGES */
+  .page { display: none; padding: 18px 16px 60px; }
+  .page.active { display: block; }
+
+  /* SECTION HEADER */
+  .sec-header { margin-bottom: 20px; }
+  .sec-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .sec-title { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 2px; color: var(--amber); line-height: 1; margin-bottom: 6px; }
+  .sec-sub { font-size: 13px; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+  /* CARDS */
+  .card { background: var(--panel); border: 1px solid var(--border); padding: 15px; margin-bottom: 10px; }
+  .card-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+  .card-label.amber { color: var(--amber); }
+  .card-label.red { color: var(--red); }
+  .card-label.green { color: var(--green); }
+  .card-label.muted { color: var(--muted); }
+
+  /* ONE-LINER */
+  .oneliner { font-size: 17px; font-weight: 600; color: var(--bright); line-height: 1.4; margin-bottom: 8px; }
+  .oneliner em { color: var(--amber); font-style: normal; }
+
+  /* BODY TEXT */
+  .body { font-size: 14px; color: var(--text); line-height: 1.65; }
+  .body + .body { margin-top: 8px; }
+  .body em { color: var(--muted); font-style: italic; }
+
+  /* STAT PILLS */
+  .stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .stat { font-family: 'IBM Plex Mono', monospace; font-size: 12px; background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.2); color: var(--amber); padding: 4px 10px; }
+  .stat.red { background: var(--red-dim); border-color: rgba(239,68,68,0.2); color: var(--red); }
+  .stat.green { background: var(--green-dim); border-color: rgba(34,197,94,0.2); color: var(--green); }
+
+  /* CONSEQUENCE CHAIN */
+  .chain { display: grid; gap: 6px; }
+  .chain-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; background: var(--black); border-left: 2px solid var(--amber); }
+  .chain-item.red { border-left-color: var(--red); }
+  .chain-num { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--amber); flex-shrink: 0; padding-top: 1px; }
+  .chain-num.red { color: var(--red); }
+  .chain-body { }
+  .chain-title { font-size: 13px; font-weight: 600; color: var(--bright); margin-bottom: 2px; }
+  .chain-desc { font-size: 12px; color: var(--text); line-height: 1.5; }
+  .chain-eg { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--green); margin-top: 3px; }
+
+  /* EXAMPLES */
+  .example { background: var(--green-dim); border: 1px solid rgba(34,197,94,0.18); padding: 12px 14px; margin-bottom: 8px; }
+  .example-name { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--green); margin-bottom: 4px; }
+  .example-body { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .example-num { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--green); font-weight: 600; }
+
+  /* SPP BOX */
+  .spp-box { background: var(--red-dim); border: 1px solid rgba(239,68,68,0.2); padding: 14px; margin-bottom: 10px; }
+  .spp-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--red); margin-bottom: 8px; }
+  .spp-row { display: flex; gap: 10px; margin-bottom: 6px; align-items: flex-start; font-size: 13px; line-height: 1.5; }
+  .spp-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); min-width: 50px; flex-shrink: 0; padding-top: 2px; text-transform: uppercase; }
+  .spp-val { color: var(--text); flex: 1; }
+  .spp-val strong { color: var(--bright); }
+
+  /* REGULATORY */
+  .reg-box { background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.2); border-left: 3px solid var(--amber); padding: 14px; margin-bottom: 10px; }
+  .reg-change { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .reg-before { font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: var(--red); font-weight: 600; }
+  .reg-arrow { font-size: 16px; color: var(--muted); }
+  .reg-after { font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: var(--green); font-weight: 600; }
+  .reg-label { font-size: 11px; color: var(--muted); }
+  .reg-change-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .reg-mini { background: var(--black); padding: 10px; text-align: center; }
+  .reg-mini-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+  .reg-mini-val { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1px; }
+  .reg-mini-val.before { color: var(--red); }
+  .reg-mini-val.after { color: var(--green); }
+
+  /* CAUSAL CHAIN */
+  .causal { display: grid; gap: 0; }
+  .causal-step { padding: 10px 14px; background: var(--panel); border: 1px solid var(--border); border-bottom: none; }
+  .causal-step:last-child { border-bottom: 1px solid var(--border); }
+  .causal-step-num { font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 3px; }
+  .causal-step-body { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .causal-step-body strong { color: var(--bright); }
+  .causal-arrow { text-align: center; color: var(--amber); font-size: 16px; padding: 2px 0; background: var(--black); }
+
+  /* QUICK TEST */
+  .test-card { background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.2); padding: 14px; margin-bottom: 10px; }
+  .test-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--amber); margin-bottom: 10px; }
+  .test-q { font-size: 15px; color: var(--bright); font-weight: 500; line-height: 1.4; margin-bottom: 6px; }
+  .test-hint { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  details { margin-bottom: 6px; }
+  summary { list-style: none; cursor: pointer; padding: 10px 14px; background: var(--panel); border: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: '↓'; color: var(--amber); }
+  details[open] summary::after { content: '↑'; }
+  .answer { background: var(--black); border: 1px solid var(--border); border-top: none; padding: 12px 14px; font-size: 13.5px; color: var(--text); line-height: 1.65; }
+  .answer strong { color: var(--amber); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 18px 0; }
+</style>
+</head>
+<body>
+
+<div class="tab-bar">
+  <div class="tab active" onclick="switchTab('s2')">S2 · The Problem</div>
+  <div class="tab" onclick="switchTab('s5')">S5 · UK Timing</div>
+  <div class="tab" onclick="switchTab('test')">Test Yourself</div>
+</div>
+
+<!-- ====== SECTION 2 ====== -->
+<div class="page active" id="s2">
+
+  <div class="sec-header">
+    <div class="sec-label">Section 2 · Most Important</div>
+    <div class="sec-title">The Structural Problem</div>
+    <div class="sec-sub">Read this. Then look away and walk through it from memory. The gaps are what matter.</div>
+  </div>
+
+  <!-- THE GAP -->
+  <div class="card">
+    <div class="card-label amber">The One-Sentence Gap</div>
+    <div class="oneliner">Listed companies can communicate with their <em>top 20 institutional holders</em> — and no one else.</div>
+    <div class="body">Everything else — thousands of retail investors driving the majority of daily trading — receives nothing but dense regulatory filings. Zero direct channel. Zero relationship.</div>
+    <div class="stats">
+      <div class="stat">Top 20 = &lt;1% of register</div>
+      <div class="stat">Retail = ~80% of daily trading</div>
+      <div class="stat">99% get nothing</div>
+    </div>
+  </div>
+
+  <!-- WHY IT EXISTS -->
+  <div class="card">
+    <div class="card-label muted">Why The Gap Exists</div>
+    <div class="body">The system was built for institutions. Brokers controlled placements. Retail was treated as secondary. IR teams are 1–2 people optimised for institutional meetings and compliance filings — not retail engagement. The infrastructure to reach retail was never built.</div>
+  </div>
+
+  <!-- CONSEQUENCE CASCADE -->
+  <div class="card">
+    <div class="card-label red">The Consequence Cascade — All 6 Links</div>
+    <div class="chain">
+      <div class="chain-item red">
+        <div class="chain-num red">01</div>
+        <div class="chain-body">
+          <div class="chain-title">Shareholder selloffs — no warning</div>
+          <div class="chain-desc">Retail panics, sells. Company has no channel to intervene. One seller triggers another.</div>
+          <div class="chain-eg">→ Brookside: Intelligence Hub caught it, company called, investor stopped selling</div>
+        </div>
+      </div>
+      <div class="chain-item red">
+        <div class="chain-num red">02</div>
+        <div class="chain-body">
+          <div class="chain-title">Failed capital raises (SPPs)</div>
+          <div class="chain-desc">12% retail participation. Target $5M. Raises $1.2M. Goes back to broker. Retail gets diluted.</div>
+          <div class="chain-eg">→ PharmAust: $2M target → $7.8M raised (4x) with InvestorHub</div>
+        </div>
+      </div>
+      <div class="chain-item red">
+        <div class="chain-num red">03</div>
+        <div class="chain-body">
+          <div class="chain-title">Expensive broker dependency</div>
+          <div class="chain-desc">Every raise costs 4–8% to a broker. On a $10M raise that's $600K–$800K in fees.</div>
+          <div class="chain-eg">→ RareX: saved $100K in broker fees going direct</div>
+        </div>
+      </div>
+      <div class="chain-item red">
+        <div class="chain-num red">04</div>
+        <div class="chain-body">
+          <div class="chain-title">Share price vulnerability</div>
+          <div class="chain-desc">Unengaged shareholders have no conviction. They sell first in any market tremor. Engaged holders stay through volatility.</div>
+        </div>
+      </div>
+      <div class="chain-item red">
+        <div class="chain-num red">05</div>
+        <div class="chain-body">
+          <div class="chain-title">Voting & governance risk</div>
+          <div class="chain-desc">Disengaged retail = unpredictable AGM votes. Activist investors mobilise the base you've ignored. First you hear frustration is when it's already public.</div>
+        </div>
+      </div>
+      <div class="chain-item red">
+        <div class="chain-num red">06</div>
+        <div class="chain-body">
+          <div class="chain-title">Narrative loss of control</div>
+          <div class="chain-desc">Retail goes to Reddit, HotCopper, X. False rumour. Share price craters in hours. No direct line to fight back.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPP MECHANISM -->
+  <div class="spp-box">
+    <div class="spp-label">SPP Explained — Know This Cold</div>
+    <div class="spp-row"><div class="spp-tag">What</div><div class="spp-val">Share Purchase Plan — lets existing retail shareholders buy more shares at a discount to market price</div></div>
+    <div class="spp-row"><div class="spp-tag">Problem</div><div class="spp-val">Without engagement, participation is dismal. <strong>~12% take up</strong> = company raises a fraction of target, returns to broker, retail gets diluted</div></div>
+    <div class="spp-row"><div class="spp-tag">With IH</div><div class="spp-val">Pre-engaged shareholders participate because they're informed. PharmAust: <strong>$2M → $7.8M</strong></div></div>
+    <div class="spp-row"><div class="spp-tag">CFO fear</div><div class="spp-val">Failed SPP = dilution, broker fees, board questions, career risk</div></div>
+  </div>
+
+  <!-- CLIENT EXAMPLES -->
+  <div class="card">
+    <div class="card-label green">Client Examples — Numbers Cold</div>
+    <div class="example">
+      <div class="example-name">PharmAust (PAA)</div>
+      <div class="example-body">SPP target <span class="example-num">$2M</span> → raised <span class="example-num">$7.8M (4×)</span>. Built retail engagement beforehand.</div>
+    </div>
+    <div class="example">
+      <div class="example-name">Altech Batteries (ATC)</div>
+      <div class="example-body"><span class="example-num">127,000</span> hub views · <span class="example-num">19,000</span> unique investors · raised <span class="example-num">$15.8M</span> in a down market. CFO: "The product pays for itself."</div>
+    </div>
+    <div class="example">
+      <div class="example-name">RareX (REE)</div>
+      <div class="example-body">Raised $1.5M direct. Saved <span class="example-num">$100K</span> in broker fees.</div>
+    </div>
+    <div class="example">
+      <div class="example-name">Brookside Energy</div>
+      <div class="example-body">Intelligence Hub flagged major holder selling. Company called. Investor stopped. Share price protected.</div>
+    </div>
+  </div>
+
+  <!-- CFO FRAMING -->
+  <div class="card">
+    <div class="card-label amber">CFO Consequence Framing</div>
+    <div class="body">Don't pitch InvestorHub as a benefit. Frame what happens without it.</div>
+    <div class="divider"></div>
+    <div class="chain">
+      <div class="chain-item"><div class="chain-num">→</div><div class="chain-body"><div class="chain-title">Expensive raises</div><div class="chain-desc">4–8% broker fees every time. Permanent dependency.</div></div></div>
+      <div class="chain-item"><div class="chain-num">→</div><div class="chain-body"><div class="chain-title">SPP undersubscription</div><div class="chain-desc">Board questions why retail didn't participate. CFO answers for it.</div></div></div>
+      <div class="chain-item"><div class="chain-num">→</div><div class="chain-body"><div class="chain-title">Post-raise price crash</div><div class="chain-desc">Traders dump day one. Loyal holders don't exist because no one built them.</div></div></div>
+      <div class="chain-item"><div class="chain-num">→</div><div class="chain-body"><div class="chain-title">Information blindness</div><div class="chain-desc">Major holder exits with no warning. CFO finds out when the price drops.</div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====== SECTION 5 ====== -->
+<div class="page" id="s5">
+
+  <div class="sec-header">
+    <div class="sec-label">Section 5 · The Differentiator</div>
+    <div class="sec-title">Why London. Why Now.</div>
+    <div class="sec-sub">This is the "wow" moment. Every other candidate knows the product. Almost none know this cold.</div>
+  </div>
+
+  <!-- AIM SWEET SPOT -->
+  <div class="card">
+    <div class="card-label amber">Part 1 — The AIM Sweet Spot</div>
+    <div class="body">AIM — Alternative Investment Market — is the UK's small-cap exchange. It mirrors InvestorHub's proven ASX client base almost exactly: small-to-mid-cap, capital-raise-intensive, limited IR infrastructure, retail-heavy trading.</div>
+    <div class="stats">
+      <div class="stat">700+ AIM companies</div>
+      <div class="stat">~20 UK clients now</div>
+      <div class="stat">680+ untouched</div>
+      <div class="stat">FTSE 250 next</div>
+    </div>
+  </div>
+
+  <!-- REGULATORY -->
+  <div class="card">
+    <div class="card-label amber">Part 2 — The Regulation (Most Important)</div>
+    <div class="body" style="margin-bottom: 12px;">POATRs — Public Offers and Admissions to Trading Regulations. Effective <strong style="color:var(--bright)">January 2026.</strong></div>
+
+    <div class="reg-change-row">
+      <div class="reg-mini">
+        <div class="reg-mini-label">Prospectus threshold — before</div>
+        <div class="reg-mini-val before">20%</div>
+        <div class="reg-mini-label" style="margin-top:2px;">of share capital</div>
+      </div>
+      <div class="reg-mini">
+        <div class="reg-mini-label">Prospectus threshold — after</div>
+        <div class="reg-mini-val after">75%</div>
+        <div class="reg-mini-label" style="margin-top:2px;">of share capital</div>
+      </div>
+    </div>
+
+    <div class="reg-change-row">
+      <div class="reg-mini">
+        <div class="reg-mini-label">Retail offer window — before</div>
+        <div class="reg-mini-val before">6</div>
+        <div class="reg-mini-label" style="margin-top:2px;">working days</div>
+      </div>
+      <div class="reg-mini">
+        <div class="reg-mini-label">Retail offer window — after</div>
+        <div class="reg-mini-val after">3</div>
+        <div class="reg-mini-label" style="margin-top:2px;">working days</div>
+      </div>
+    </div>
+
+    <div class="body" style="margin-top:10px;">Before: raising >20% of share capital required a full FCA-approved prospectus — hundreds of thousands of pounds, months of legal work. After: companies can raise up to 75% without one. Raises become faster, cheaper, more frequent.</div>
+  </div>
+
+  <!-- CAUSAL CHAIN -->
+  <div class="card">
+    <div class="card-label amber">The Causal Chain — Say This Out Loud</div>
+    <div class="causal">
+      <div class="causal-step">
+        <div class="causal-step-num">New Rule</div>
+        <div class="causal-step-body">Raises can happen faster, cheaper, more often. Retail offer window is <strong>3 days</strong>.</div>
+      </div>
+      <div class="causal-arrow">↓</div>
+      <div class="causal-step">
+        <div class="causal-step-num">The Problem It Creates</div>
+        <div class="causal-step-body">You <strong>cannot build investor conviction in 3 days.</strong> You need months of prior communication for retail to be ready to participate.</div>
+      </div>
+      <div class="causal-arrow">↓</div>
+      <div class="causal-step">
+        <div class="causal-step-num">What That Requires</div>
+        <div class="causal-step-body">A direct communication channel, registry-integrated targeting, and an engaged shareholder base built <strong>before</strong> the raise window opens.</div>
+      </div>
+      <div class="causal-arrow">↓</div>
+      <div class="causal-step">
+        <div class="causal-step-num">What Provides That</div>
+        <div class="causal-step-body"><strong>InvestorHub.</strong> The government isn't just creating a favourable environment — it's manufacturing the demand for the exact product InvestorHub sells.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPETITIVE VACUUM -->
+  <div class="card">
+    <div class="card-label amber">Part 3 — No Competitor in the UK</div>
+    <div class="body">Q4, Nasdaq IR, Irwin, EQS — all institutional-only. None do D2I retail engagement. InvestorHub isn't entering a crowded market. It's entering an empty category.</div>
+    <div class="divider"></div>
+    <div class="body">UK listings are down ~40% since 2008. FCA listing overhaul July 2024. ISA reforms pushing cash to equities. Pension fund reforms. The government is actively trying to reverse the decline. Every reform pushes toward more retail participation — the exact thing InvestorHub enables.</div>
+    <div class="stats">
+      <div class="stat">Listings ↓ 40% since 2008</div>
+      <div class="stat">FCA reform Jul 2024</div>
+      <div class="stat">ISA & pension reforms</div>
+      <div class="stat">Zero D2I competitor</div>
+    </div>
+  </div>
+
+  <!-- ONE PARAGRAPH -->
+  <div class="card">
+    <div class="card-label green">The 30-Second UK Answer — Memorise This</div>
+    <div class="body" style="font-style:italic; color: var(--bright); line-height: 1.8;">"InvestorHub has proven product-market fit with small-cap ASX companies that rely heavily on retail capital. AIM mirrors that ecosystem with 700+ companies, and InvestorHub currently has around 20 UK clients — so there are 680+ untouched. At the same time, new regulations — POATRs, effective January 2026 — raised the prospectus threshold from 20% to 75% and cut the retail offer window to 3 days. To take advantage of that window, companies need a pre-engaged shareholder base built months in advance. That's InvestorHub's entire value proposition. And there's currently no established D2I player in the UK — so it's a structural gap, not a crowded market."</div>
+  </div>
+
+</div>
+
+<!-- ====== TEST YOURSELF ====== -->
+<div class="page" id="test">
+
+  <div class="sec-header">
+    <div class="sec-label">Between Rounds</div>
+    <div class="sec-title">Test Yourself</div>
+    <div class="sec-sub">Answer each one in your head — then tap to check. Walk through the chain mentally when it's quiet.</div>
+  </div>
+
+  <details>
+    <summary>What's the structural gap in one sentence?</summary>
+    <div class="answer">Listed companies can only communicate directly with their top 20 institutional holders — the thousands of retail investors driving the majority of daily trading receive nothing but regulatory filings. No direct channel exists.</div>
+  </details>
+
+  <details>
+    <summary>Name all 6 links of the consequence cascade</summary>
+    <div class="answer"><strong>1.</strong> Shareholder selloffs with no warning<br><strong>2.</strong> Failed capital raises (SPP undersubscription)<br><strong>3.</strong> Expensive broker dependency (4–8%)<br><strong>4.</strong> Share price vulnerability<br><strong>5.</strong> Voting & governance risk<br><strong>6.</strong> Narrative loss of control</div>
+  </details>
+
+  <details>
+    <summary>What is an SPP and why does it fail?</summary>
+    <div class="answer">A Share Purchase Plan lets existing retail shareholders buy more shares at a discount. Without prior engagement, participation is around 12% — company raises a fraction of target, returns to broker, retail gets diluted. With InvestorHub: PharmAust targeted $2M, raised $7.8M.</div>
+  </details>
+
+  <details>
+    <summary>What do broker fees cost and who saved what?</summary>
+    <div class="answer">4–8% of the total raised. On a $10M raise: $600K–$800K in fees. RareX saved $100,000 going direct to shareholders with InvestorHub.</div>
+  </details>
+
+  <details>
+    <summary>What is POATRs and when did it take effect?</summary>
+    <div class="answer">Public Offers and Admissions to Trading Regulations. Effective <strong>January 2026.</strong><br>Prospectus threshold: <strong>20% → 75%</strong> of share capital.<br>Retail offer window: <strong>6 → 3 working days.</strong></div>
+  </details>
+
+  <details>
+    <summary>Walk the causal chain — regulation to InvestorHub</summary>
+    <div class="answer"><strong>New rule:</strong> raises faster, cheaper, retail window 3 days.<br><strong>Problem:</strong> can't build investor conviction in 3 days — needs months of prior communication.<br><strong>Requires:</strong> direct channel, registry-integrated targeting, pre-engaged base.<br><strong>Provides that:</strong> InvestorHub. Government is manufacturing the demand.</div>
+  </details>
+
+  <details>
+    <summary>AIM — what is it and what are the numbers?</summary>
+    <div class="answer">Alternative Investment Market — UK small-cap exchange. 700+ listed companies. Mirrors InvestorHub's proven ASX client base. InvestorHub has ~20 UK clients now — 680+ untouched before FTSE 250 or AQSE.</div>
+  </details>
+
+  <details>
+    <summary>Why can't Q4 or Irwin just add retail features?</summary>
+    <div class="answer">Innovator's dilemma. Q4 serves half the S&P 500 — everything built for institutional workflows. Would need to rebuild the data layer (registry integration never done), redesign UX for retail-facing, reprice for small-mid-cap (cannibalises enterprise pricing). Also: institutional investors benefit from retail being disengaged — customer conflict.</div>
+  </details>
+
+  <details>
+    <summary>Give the 30-second UK answer cold</summary>
+    <div class="answer">"InvestorHub has proven product-market fit with small-cap ASX companies. AIM mirrors that ecosystem with 700+ companies — InvestorHub has ~20 UK clients, 680+ untouched. New regulations — POATRs, January 2026 — raised the prospectus threshold from 20% to 75% and cut the retail offer window to 3 days. To use that window, companies need a pre-engaged shareholder base built months in advance. That's InvestorHub's value proposition. And there's no established D2I player in the UK — it's a structural gap, not a crowded market."</div>
+  </details>
+
+  <details>
+    <summary>What are the 4 CFO fears — no notes</summary>
+    <div class="answer"><strong>1.</strong> Expensive raises — broker fees every time, permanent dependency<br><strong>2.</strong> SPP undersubscription — board questions, career risk<br><strong>3.</strong> Post-raise price crash — traders dump day one<br><strong>4.</strong> Information blindness — major holder exits, CFO finds out when price drops</div>
+  </details>
+
+  <div class="divider"></div>
+
+  <div class="test-card">
+    <div class="test-label">Mental Walk — Do This Between Rounds</div>
+    <div class="test-q">Close your eyes. Walk the consequence cascade in order. All 6. No skipping.</div>
+    <div class="test-hint">If you get stuck on the same link twice — that's your focus when you get home.</div>
+  </div>
+
+  <div class="test-card">
+    <div class="test-label">The Real Test</div>
+    <div class="test-q">Can you explain why POATRs directly creates demand for InvestorHub — in 4 sentences, without the word "opportunity"?</div>
+    <div class="test-hint">If yes — you're ready. If no — re-read the causal chain in S5 until it's yours, not theirs.</div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
